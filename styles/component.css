@@ -1,0 +1,228 @@
+/* styles/component.css */
+
+/* Buttons */
+.btn {
+  display: inline-block;
+  padding: 0.75rem 1.25rem;
+  border-radius: var(--r-pill);
+  border: 2px solid transparent;
+  font-weight: 600;
+  text-decoration: none;
+  transition: filter 0.18s ease, transform 0.08s ease;
+}
+.btn:hover {
+  filter: brightness(0.97);
+  transform: translateY(-1px);
+}
+.btn:focus-visible {
+  outline: 3px solid color-mix(in oklab, var(--brand-gold), white 35%);
+  outline-offset: 2px;
+}
+.btn-primary {
+  background: var(--brand-gold);
+  color: #3b3315;
+}
+.btn-primary:hover {
+  background: var(--brand-gold-700);
+}
+.btn-outline {
+  border-color: var(--brand-gold);
+  color: var(--brand-gold);
+  background: transparent;
+}
+.btn-ghost {
+  background: transparent;
+  color: var(--brand-maroon);
+  border-color: transparent;
+}
+
+/* Sticky header */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.15));
+  backdrop-filter: saturate(1.2) blur(6px);
+}
+.nav {
+  display: flex;
+  align-items: center;
+  gap: var(--s-5);
+  padding: 0.75rem 1rem;
+}
+.brand {
+  font-family: var(--font-heading);
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+}
+.nav-menu {
+  list-style: none;
+  display: flex;
+  gap: var(--s-5);
+  margin-left: auto;
+  flex-wrap: wrap;
+}
+.nav-menu a {
+  color: #fff;
+  text-decoration: none;
+  position: relative;
+  padding: 0.125rem 0;
+}
+.nav-menu a.active::after,
+.nav-menu a:hover::after,
+.nav-menu a[aria-current="page"]::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -6px;
+  height: 2px;
+  background: #fff;
+  border-radius: 2px;
+}
+
+/* Mobile-friendly without JS: allow wrap + reduce gap on small screens */
+@media (max-width: 640px) {
+  .nav {
+    gap: var(--s-4);
+  }
+  .nav-menu {
+    gap: var(--s-4);
+  }
+}
+
+/* Hero with curved corner + overlay */
+.hero {
+  position: relative;
+  isolation: isolate;
+  color: #fff;
+}
+.hero img.cover {
+  height: 100vh; /* Full viewport height */
+  width: 100%;
+  object-fit: cover;
+}
+
+@media (max-width: 640px) {
+  .hero img.cover {
+    height: 50vh;
+    border-bottom-left-radius: 44px;
+  }
+}
+.hero .overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.15));
+  border-bottom-left-radius: 60px;
+}
+.hero .content {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-content: center;
+}
+.hero h1 {
+  font-size: clamp(2rem, 4vw, 3rem);
+  letter-spacing: 0.02em;
+}
+.hero .lead {
+  color: #f0e8d9;
+}
+
+/* Cards */
+.card {
+  background: var(--surface);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-sm);
+  padding: var(--s-6);
+  transition: transform 0.12s ease, box-shadow 0.18s ease;
+}
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 38px rgb(0 0 0 / 0.12);
+}
+.card.image-top {
+  padding: 0;
+  overflow: hidden;
+}
+.card.image-top img {
+  aspect-ratio: 4/3;
+  object-fit: cover;
+  width: 100%;
+}
+.card.image-top .pad {
+  padding: var(--s-5);
+}
+
+/* Section headings */
+.section-title {
+  font-size: clamp(1.5rem, 3vw, 2.125rem);
+  margin-bottom: var(--s-5);
+}
+.section-sub {
+  color: var(--muted);
+  margin-top: 0.25rem;
+}
+
+/* Pills (About tabs) */
+.pills {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+.pill {
+  padding: 0.5rem 0.875rem;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--line);
+  background: #fff;
+  color: var(--brand-maroon);
+  font-weight: 600;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.pill[aria-selected="true"],
+.pill:hover {
+  background: var(--brand-maroon);
+  color: #fff;
+}
+
+/* Sermon thumbnails */
+.thumb {
+  position: relative;
+  border-radius: var(--r-md);
+  overflow: hidden;
+  background: #ddd;
+}
+.thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  aspect-ratio: 16/9;
+}
+.thumb .watch {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+}
+
+/* Footer */
+.site-footer {
+  background: var(--brand-maroon);
+  color: #fff;
+  padding: 2rem 0;
+  margin-top: 4rem;
+}
+.site-footer a {
+  color: #fff;
+}
+
+/* Simple helpers */
+.max-w-prose {
+  max-width: 65ch;
+}
+.kicker {
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--brand-gold);
+  font-weight: 700;
+}
